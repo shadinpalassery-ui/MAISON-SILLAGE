@@ -1,0 +1,3 @@
+'use client';
+import Link from 'next/link';import {products} from '@/data/products';import {ProductGrid} from '@/components/Products';import {useStore} from '@/context/Store';
+export default function WishlistPage(){const {wishlist}=useStore();const items=products.filter(p=>wishlist.includes(p.id));return <div className="page-wrap min-h-[55vh] py-12 sm:py-16"><p className="eyebrow">Your saved fragrances</p><h1 className="display-title mb-8 mt-2 text-4xl">Wishlist</h1>{items.length?<ProductGrid items={items}/>:<div className="py-16 text-center"><p className="font-display text-2xl">Your wishlist is waiting for a scent.</p><Link className="button-dark mx-auto mt-6" href="/collections">Explore Fragrances</Link></div>}</div>}
