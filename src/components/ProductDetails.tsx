@@ -2,12 +2,12 @@
 import {useState} from 'react';import Link from 'next/link';import {Heart,Minus,Plus,Check} from 'lucide-react';
 import {Product,products,money} from '@/data/products';import {useStore} from '@/context/Store';import {ProductGrid} from '@/components/Products';
 export function ProductDetails({product}:{product:Product}){
- const {add,toggle,has}=useStore();const [size,setSize]=useState(product.size),[qty,setQty]=useState(1),[added,setAdded]=useState(false),[image,setImage]=useState(product.image);
+ const {add,toggle,has}=useStore();const [size,setSize]=useState(product.size),[qty,setQty]=useState(1),[added,setAdded]=useState(false);
  const variants=product.sizes||[{size:product.size,price:product.price}],selectedPrice=variants.find(v=>v.size===size)?.price||product.price;
  return <div className="page-wrap py-8 sm:py-12">
   <p className="mb-6 text-xs text-muted"><Link href="/collections">Collections</Link> / {product.name}</p>
   <div className="grid gap-9 lg:grid-cols-2 lg:gap-16">
-   <div><div className="aspect-[4/5] overflow-hidden bg-soft"><img src={image} alt={`${product.name} perfume`} className="h-full w-full object-cover"/></div>{product.images.length>1&&<div className="mt-3 grid grid-cols-3 gap-3">{product.images.map((src,i)=><button key={src} onClick={()=>setImage(src)} aria-label={`View product image ${i+1}`} className={`aspect-square overflow-hidden border ${image===src?'border-black':'border-transparent'}`}><img src={src} alt="" className="h-full w-full object-cover"/></button>)}</div>}</div>
+   <div className="flex items-center justify-center"><div className="aspect-[4/5] w-full overflow-hidden bg-soft"><img src={product.image} alt={`${product.name} perfume`} className="block h-full w-full object-cover"/></div></div>
    <div className="flex flex-col justify-center py-3"><p className="eyebrow">{product.family} · Eau de Parfum</p><h1 className="display-title mt-3 text-4xl sm:text-5xl">{product.name}</h1><p className="mt-4 text-lg">{money(selectedPrice)}</p><p className="mt-6 max-w-lg text-sm leading-7 text-muted">{product.description}</p>
     <div className="mt-7 border-y border-line py-5"><p className="eyebrow">Fragrance notes</p><div className="mt-4 grid grid-cols-3 gap-3 text-xs"><div><p className="eyebrow">Top notes</p><p className="mt-2 leading-5">{product.top.join(', ')||'—'}</p></div><div><p className="eyebrow">Heart notes</p><p className="mt-2 leading-5">{product.heart.join(', ')||'—'}</p></div><div><p className="eyebrow">Base notes</p><p className="mt-2 leading-5">{product.base.join(', ')||'—'}</p></div></div></div>
     <p className="eyebrow mt-6">Select volume</p><div className="mt-3 flex flex-wrap gap-2">{variants.map(v=><button key={v.size} onClick={()=>setSize(v.size)} className={`border px-4 py-3 text-xs ${v.size===size?'border-black bg-black text-white':'border-line'}`}>{v.size} · {money(v.price)}</button>)}</div>
